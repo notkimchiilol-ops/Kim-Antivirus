@@ -1,112 +1,384 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Kim Antivirus is an experimental Windows security companion designed to work alongside Microsoft Defender.">
+  <meta name="description" content="Kim Antivirus — an experimental Windows security companion.">
   <meta name="theme-color" content="#0b1020">
   <title>Kim Antivirus — Windows Security Companion</title>
+
   <style>
-    :root { color-scheme: dark; --bg:#0b1020; --panel:#121a2d; --line:#26334d; --muted:#a8b5ca; --text:#f4f7ff; --accent:#7c9cff; --accent2:#55e0c0; }
-    * { box-sizing:border-box; }
-    body { margin:0; font-family:Inter,Segoe UI,Arial,sans-serif; background:radial-gradient(ellipse at 50% -15%,#24365e 0,transparent 55%),var(--bg); color:var(--text); line-height:1.6; }
-    a { color:inherit; }
-    .wrap { width:min(1080px,calc(100% - 40px)); margin:auto; }
-    header { padding:22px 0; border-bottom:1px solid rgba(255,255,255,.08); }
-    .nav { display:flex; justify-content:space-between; align-items:center; gap:20px; }
-    .brand { display:flex; align-items:center; gap:12px; font-weight:800; letter-spacing:.2px; }
-    .logo { width:40px; height:40px; display:grid; place-items:center; border-radius:13px; background:linear-gradient(135deg,#7194ff,#4ed8c2); color:#091120; font-size:22px; }
-    .nav a { color:var(--muted); text-decoration:none; margin-left:18px; font-size:14px; }
-    .hero { text-align:center; padding:86px 0 68px; }
-    .eyebrow { display:inline-block; padding:6px 12px; border:1px solid #35466a; border-radius:999px; color:#b9caff; font-size:13px; background:#121d35; }
-    h1 { font-size:clamp(42px,7vw,72px); line-height:1.04; letter-spacing:-2.5px; margin:22px 0 18px; }
-    .gradient { background:linear-gradient(90deg,#a9bcff,#65e5d0); -webkit-background-clip:text; background-clip:text; color:transparent; }
-    .lead { color:var(--muted); max-width:680px; margin:0 auto 28px; font-size:18px; }
-    .actions { display:flex; justify-content:center; flex-wrap:wrap; gap:12px; }
-    .btn { display:inline-block; padding:13px 21px; border-radius:12px; text-decoration:none; font-weight:750; border:1px solid transparent; }
-    .primary { color:#07121b; background:linear-gradient(100deg,#9bb2ff,#66e4ce); }
-    .secondary { border-color:#3a4967; color:#eaf0ff; background:#121a2d; }
-    .tiny { color:#8796ae; font-size:12px; margin-top:13px; }
-    .notice { margin:0 auto 54px; max-width:850px; padding:16px 18px; border:1px solid #66532c; background:#2a2418; color:#f2dfb5; border-radius:14px; font-size:14px; }
-    section { padding:28px 0 54px; }
-    h2 { font-size:30px; margin:0 0 10px; letter-spacing:-.6px; }
-    .section-lead { color:var(--muted); margin:0 0 24px; }
-    .grid { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; }
-    .card { padding:22px; background:rgba(18,26,45,.88); border:1px solid var(--line); border-radius:17px; }
-    .card .ico { font-size:24px; }
-    .card h3 { margin:10px 0 5px; font-size:17px; }
-    .card p { margin:0; color:var(--muted); font-size:14px; }
-    .steps { display:grid; grid-template-columns:repeat(2,1fr); gap:14px; }
-    .step { padding:18px; border:1px solid var(--line); border-radius:14px; background:#10182a; }
-    .step b { color:#9fb5ff; }
-    footer { border-top:1px solid rgba(255,255,255,.08); padding:25px 0 38px; color:#8998b1; font-size:13px; }
-    footer a { color:#b9caff; }
-    @media(max-width:760px) { .grid,.steps { grid-template-columns:1fr; } .navlinks { display:none; } .hero { padding:65px 0 48px; } h1 { letter-spacing:-1.5px; } }
+    :root {
+      color-scheme: dark;
+      --bg: #0b1020;
+      --panel: #121a2d;
+      --line: #26334d;
+      --muted: #a8b5ca;
+      --text: #f4f7ff;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: Inter, "Segoe UI", Arial, sans-serif;
+      background: radial-gradient(ellipse at 50% -15%, #24365e 0, transparent 55%), var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    a { color: inherit; }
+
+    .wrap {
+      width: min(1080px, calc(100% - 40px));
+      margin: auto;
+    }
+
+    header {
+      padding: 22px 0;
+      border-bottom: 1px solid rgba(255,255,255,.08);
+    }
+
+    .nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 800;
+    }
+
+    .logo {
+      width: 40px;
+      height: 40px;
+      display: grid;
+      place-items: center;
+      border-radius: 13px;
+      background: linear-gradient(135deg,#7194ff,#4ed8c2);
+      color: #091120;
+      font-size: 22px;
+    }
+
+    .nav a {
+      color: var(--muted);
+      text-decoration: none;
+      margin-left: 18px;
+      font-size: 14px;
+    }
+
+    .hero {
+      text-align: center;
+      padding: 86px 0 68px;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      padding: 6px 12px;
+      border: 1px solid #35466a;
+      border-radius: 999px;
+      color: #b9caff;
+      font-size: 13px;
+      background: #121d35;
+    }
+
+    h1 {
+      font-size: clamp(42px,7vw,72px);
+      line-height: 1.04;
+      letter-spacing: -2.5px;
+      margin: 22px 0 18px;
+    }
+
+    .gradient {
+      background: linear-gradient(90deg,#a9bcff,#65e5d0);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .lead {
+      color: var(--muted);
+      max-width: 680px;
+      margin: 0 auto 28px;
+      font-size: 18px;
+    }
+
+    .actions {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 13px 21px;
+      border-radius: 12px;
+      text-decoration: none;
+      font-weight: 750;
+      border: 1px solid transparent;
+    }
+
+    .primary {
+      color: #07121b;
+      background: linear-gradient(100deg,#9bb2ff,#66e4ce);
+    }
+
+    .secondary {
+      border-color: #3a4967;
+      color: #eaf0ff;
+      background: #121a2d;
+    }
+
+    .tiny {
+      color: #8796ae;
+      font-size: 12px;
+      margin-top: 13px;
+    }
+
+    .notice {
+      margin: 0 auto 54px;
+      max-width: 850px;
+      padding: 16px 18px;
+      border: 1px solid #66532c;
+      background: #2a2418;
+      color: #f2dfb5;
+      border-radius: 14px;
+      font-size: 14px;
+    }
+
+    section { padding: 28px 0 54px; }
+
+    h2 {
+      font-size: 30px;
+      margin: 0 0 10px;
+    }
+
+    .section-lead {
+      color: var(--muted);
+      margin: 0 0 24px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3,1fr);
+      gap: 16px;
+    }
+
+    .card {
+      padding: 22px;
+      background: rgba(18,26,45,.88);
+      border: 1px solid var(--line);
+      border-radius: 17px;
+    }
+
+    .card .ico { font-size: 24px; }
+
+    .card h3 {
+      margin: 10px 0 5px;
+      font-size: 17px;
+    }
+
+    .card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(2,1fr);
+      gap: 14px;
+    }
+
+    .step {
+      padding: 18px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: #10182a;
+    }
+
+    .step b { color: #9fb5ff; }
+
+    footer {
+      border-top: 1px solid rgba(255,255,255,.08);
+      padding: 25px 0 38px;
+      color: #8998b1;
+      font-size: 13px;
+    }
+
+    footer a { color: #b9caff; }
+
+    @media(max-width:760px) {
+      .grid,.steps { grid-template-columns: 1fr; }
+      .navlinks { display: none; }
+      .hero { padding: 65px 0 48px; }
+      h1 { letter-spacing: -1.5px; }
+    }
   </style>
 </head>
+
 <body>
-  <header>
-    <div class="wrap nav">
-      <div class="brand"><span class="logo">K</span><span>Kim Antivirus</span></div>
-      <nav class="navlinks">
-        <a href="#features">Features</a>
-        <a href="#install">Installation</a>
-        <a href="#safety">Safety</a>
-      </nav>
+<header>
+  <div class="wrap nav">
+    <div class="brand">
+      <span class="logo">K</span>
+      <span>Kim Antivirus</span>
     </div>
-  </header>
 
-  <main>
-    <div class="wrap">
-      <section class="hero">
-        <span class="eyebrow">A Windows security companion</span>
-        <h1>Extra visibility.<br><span class="gradient">Defender stays in control.</span></h1>
-        <p class="lead">Kim Antivirus is an experimental companion app for exploring Windows security tools, scan activity, reports and quarantine management alongside Microsoft Defender.</p>
-        <div class="actions">
-          <!-- After publishing a GitHub Release, replace YOUR-GITHUB-USERNAME below.
-               Upload the EXE asset with the exact filename: Kim-Antivirus.exe -->
-          <a class="btn primary" href="https://github.com/YOUR-GITHUB-USERNAME/Kim-Antivirus/releases/latest/download/Kim-Antivirus.exe">↓ Download for Windows</a>
-          <a class="btn secondary" href="https://github.com/YOUR-GITHUB-USERNAME/Kim-Antivirus">View project on GitHub ↗</a>
-        </div>
-        <p class="tiny">Windows desktop app · Download link activates after the first public release</p>
-      </section>
+    <nav class="navlinks">
+      <a href="#features">Features</a>
+      <a href="#install">Installation</a>
+      <a href="#safety">Safety</a>
+    </nav>
+  </div>
+</header>
 
-      <div class="notice" id="safety">
-        <strong>Important:</strong> Kim Antivirus is an experimental companion/demo, not a replacement for Microsoft Defender or a certified antivirus product. Keep Microsoft Defender and Windows Security protections enabled. Review each release before installing.
-      </div>
+<main>
+<div class="wrap">
 
-      <section id="features">
-        <h2>What it helps you explore</h2>
-        <p class="section-lead">A simple companion interface for selected Windows security workflows.</p>
-        <div class="grid">
-          <article class="card"><div class="ico">🛡️</div><h3>Defender tools</h3><p>Shortcuts and companion workflows for Microsoft Defender scans and Windows Security.</p></article>
-          <article class="card"><div class="ico">📁</div><h3>Scan activity</h3><p>Explore custom scan workflows, scan history and locally saved reports.</p></article>
-          <article class="card"><div class="ico">🗃️</div><h3>Quarantine manager</h3><p>Review items handled by the app's own quarantine feature. This is separate from Defender's quarantine.</p></article>
-          <article class="card"><div class="ico">📊</div><h3>Protection overview</h3><p>A dashboard for viewing companion-app information and security tool shortcuts.</p></article>
-          <article class="card"><div class="ico">⚙️</div><h3>Settings</h3><p>Access app preferences and supported configuration options.</p></article>
-          <article class="card"><div class="ico">🧰</div><h3>Learning project</h3><p>Built as an educational Windows companion. It does not replace professional endpoint protection.</p></article>
-        </div>
-      </section>
+<section class="hero">
+  <span class="eyebrow">A Windows security companion</span>
 
-      <section id="install">
-        <h2>Getting started</h2>
-        <p class="section-lead">Only download releases published from the project's official repository.</p>
-        <div class="steps">
-          <div class="step"><b>01 — Download</b><br>Use the Download for Windows button after a release has been published.</div>
-          <div class="step"><b>02 — Check the file</b><br>Scan the downloaded file with Microsoft Defender before opening it.</div>
-          <div class="step"><b>03 — Review warnings</b><br>Windows may show a reputation warning for a new or unsigned app. Do not bypass a warning if you cannot verify the publisher and file.</div>
-          <div class="step"><b>04 — Keep protection on</b><br>Leave Microsoft Defender enabled. Kim Antivirus is designed to accompany it, not replace it.</div>
-        </div>
-      </section>
+  <h1>
+    Extra visibility.<br>
+    <span class="gradient">Defender stays in control.</span>
+  </h1>
+
+  <p class="lead">
+    Kim Antivirus is an experimental companion app for exploring
+    Windows security tools, scan activity, reports and quarantine
+    management alongside Microsoft Defender.
+  </p>
+
+  <div class="actions">
+
+    <!-- Direct download: published v16.1 release -->
+    <a class="btn primary"
+       href="https://github.com/notkimchiilol-ops/Kim-Antivirus/releases/download/v16.1/Kim-Antivirus.exe">
+       ↓ Download for Windows
+    </a>
+
+    <a class="btn secondary"
+       href="https://github.com/notkimchiilol-ops/Kim-Antivirus">
+       View project on GitHub ↗
+    </a>
+
+  </div>
+
+  <p class="tiny">
+    Windows desktop app · Version 16.1
+  </p>
+</section>
+
+<div class="notice" id="safety">
+  <strong>Important:</strong>
+  Kim Antivirus is an experimental companion/demo,
+  not a replacement for Microsoft Defender or a certified
+  antivirus product. Keep Microsoft Defender and Windows
+  Security protections enabled.
+</div>
+
+<section id="features">
+  <h2>What it helps you explore</h2>
+  <p class="section-lead">
+    A companion interface for selected Windows security workflows.
+  </p>
+
+  <div class="grid">
+
+    <article class="card">
+      <div class="ico">🛡️</div>
+      <h3>Defender tools</h3>
+      <p>Shortcuts and companion workflows for Microsoft Defender.</p>
+    </article>
+
+    <article class="card">
+      <div class="ico">📁</div>
+      <h3>Scan activity</h3>
+      <p>Explore custom scans, scan history and reports.</p>
+    </article>
+
+    <article class="card">
+      <div class="ico">🗃️</div>
+      <h3>Quarantine manager</h3>
+      <p>Review items handled by the app's own quarantine feature.</p>
+    </article>
+
+    <article class="card">
+      <div class="ico">📊</div>
+      <h3>Protection overview</h3>
+      <p>A dashboard for viewing companion-app information.</p>
+    </article>
+
+    <article class="card">
+      <div class="ico">⚙️</div>
+      <h3>Settings</h3>
+      <p>Access supported configuration options.</p>
+    </article>
+
+    <article class="card">
+      <div class="ico">🧰</div>
+      <h3>Learning project</h3>
+      <p>An educational Windows companion project.</p>
+    </article>
+
+  </div>
+</section>
+
+<section id="install">
+  <h2>Getting started</h2>
+  <p class="section-lead">
+    Download only from the official project repository.
+  </p>
+
+  <div class="steps">
+
+    <div class="step">
+      <b>01 — Download</b><br>
+      Download the Windows executable from the official release.
     </div>
-  </main>
 
-  <footer>
-    <div class="wrap">
-      <strong>Kim Antivirus</strong> · Experimental Windows security companion<br>
-      <span>Not affiliated with or endorsed by Microsoft. Microsoft Defender is a Microsoft product.</span><br>
-      <span>Project source and release downloads: <a href="https://github.com/notkimchiilol-ops/Kim-Antivirus">GitHub repository</a>.</span>
+    <div class="step">
+      <b>02 — Check the file</b><br>
+      Scan the downloaded file with Microsoft Defender.
     </div>
-  </footer>
+
+    <div class="step">
+      <b>03 — Review warnings</b><br>
+      Do not bypass Windows security warnings if you cannot
+      verify the publisher and file.
+    </div>
+
+    <div class="step">
+      <b>04 — Keep protection on</b><br>
+      Leave Microsoft Defender enabled.
+    </div>
+
+  </div>
+</section>
+
+</div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <strong>Kim Antivirus</strong> · Experimental Windows security companion<br>
+    <span>Not affiliated with or endorsed by Microsoft.</span><br>
+    <span>
+      Project source:
+      <a href="https://github.com/notkimchiilol-ops/Kim-Antivirus">
+        GitHub repository
+      </a>
+    </span>
+  </div>
+</footer>
+
 </body>
 </html>
+
